@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daylist - My Tasks</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">d.</span><span>daylist</span></div>
+      <p class="side-label">WORKSPACE</p>
+      <nav>
+        <button class="nav-item active" data-filter="all" title="Overview" aria-label="Overview"><span>▦</span></button>
+        <button class="nav-item" data-filter="today" title="Today" aria-label="Today"><span>◷</span></button>
+        <button class="nav-item" data-filter="active" title="In progress" aria-label="In progress"><span>○</span></button>
+        <button class="nav-item" data-filter="completed" title="Completed" aria-label="Completed"><span>✓</span></button>
+        <button id="themeButton" class="nav-item theme-nav" type="button" title="Change theme" aria-label="Change theme"><span>◐</span></button>
+      </nav>
+      <div class="sidebar-note">
+        <div class="note-icon">✦</div>
+        <strong>Small steps matter.</strong>
+        <p>Keep showing up. Your progress is adding up.</p>
+      </div>
+      <div class="profile">
+        <div class="avatar">A</div>
+        <div><strong>Alex Morgan</strong><small>Personal account</small></div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div>
+          <p class="crumb">WORKSPACE <span>/</span> TASKS</p>
+          <p class="top-title">Your workspace</p>
+        </div>
+        <span class="topbar-mark">DAYLIST</span>
+      </header>
+
+      <section class="welcome">
+        <div>
+          <p class="welcome-kicker" id="dateText">YOUR DAY, YOUR PACE</p>
+          <h1>Make today<br><em>count.</em></h1>
+          <p class="welcome-copy">Plan your work, focus on what matters, and celebrate every little win.</p>
+        </div>
+        <div class="welcome-art" aria-hidden="true">
+          <div class="art-circle circle-one"></div>
+          <div class="art-circle circle-two"></div>
+          <div class="art-card"><span>✦</span><small>ONE THING<br>AT A TIME</small></div>
+        </div>
+      </section>
+
+      <section class="summary">
+        <div class="summary-card">
+          <div class="summary-top"><span>ALL TASKS</span><span class="summary-icon purple">▤</span></div>
+          <strong id="allCount">0</strong><small>Tasks in your list</small>
+        </div>
+        <div class="summary-card">
+          <div class="summary-top"><span>IN PROGRESS</span><span class="summary-icon orange">◷</span></div>
+          <strong id="activeCount">0</strong><small>Still to work on</small>
+        </div>
+        <div class="summary-card">
+          <div class="summary-top"><span>COMPLETED</span><span class="summary-icon green">✓</span></div>
+          <strong id="doneCount">0</strong><small>Things you've finished</small>
+        </div>
+        <div class="summary-card progress-card">
+          <div class="summary-top"><span>YOUR PROGRESS</span><span class="summary-icon blue">↗</span></div>
+          <strong id="progressNumber">0%</strong>
+          <div class="progress-track"><div id="progressBar"></div></div>
+          <small>Keep it going!</small>
+        </div>
+      </section>
+
+      <section class="task-area">
+        <div class="task-heading">
+          <div><p class="section-kicker">GET THINGS DONE</p><h2 id="listTitle">All tasks</h2></div>
+          <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search tasks..."></div>
+        </div>
+
+        <form id="taskForm" class="task-form">
+          <div class="form-main">
+            <input id="taskInput" type="text" placeholder="Add a task you want to finish..." maxlength="100" required>
+            <button type="submit">+ Add task</button>
+          </div>
+          <div class="form-options">
+            <label>Due date <input id="dueDate" type="date"></label>
+            <label>Priority
+              <select id="priority">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+              </select>
+            </label>
+            <label>Category
+              <select id="category">
+                <option>Personal</option>
+                <option>Study</option>
+                <option>Work</option>
+                <option>Other</option>
+              </select>
+            </label>
+          </div>
+        </form>
+
+        <div class="list-tools">
+          <p id="taskCountLabel">YOUR TASKS <span>0</span></p>
+          <select id="sortSelect" aria-label="Sort tasks">
+            <option value="newest">Newest first</option>
+            <option value="priority">Priority</option>
+            <option value="date">Due date</option>
+          </select>
+        </div>
+
+        <div id="taskList" class="task-list"></div>
+        <div id="emptyState" class="empty-state">
+          <div>✧</div><strong>Nothing here yet</strong><p>Add a task or choose another view.</p>
+        </div>
+      </section>
+      <footer>Made for a clearer mind. <span>DAYLIST</span></footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
